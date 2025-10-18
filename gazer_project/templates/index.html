@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gazer T&C Project</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; }
+        .container { max-width: 700px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+        #video { border: 2px solid #333; border-radius: 8px; }
+        #capture-btn { margin: 10px 0; padding: 10px 20px; border-radius: 5px; border: none; background: #007bff; color: #fff; cursor: pointer; }
+        #capture-btn:disabled { background: #aaa; cursor: not-allowed; }
+        #result, #explanation, #status { margin: 10px 0; font-weight: bold; }
+        #reading-status { margin: 10px 0; padding: 10px; background: #e8f4f8; border-left: 4px solid #007bff; border-radius: 4px; }
+        #terms { background: #f0f0f0; padding: 15px; border-radius: 8px; margin: 20px 0; height: 300px; overflow: hidden; position: relative; }
+        .term { padding: 8px; margin: 5px 0; border-radius: 5px; cursor: pointer; }
+        .term:hover { background: #e0eaff; }
+        .progress-bar { width: 100%; height: 8px; background: #ddd; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #007bff, #0056b3); transition: width 0.3s; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Eye-Controlled T&C Reading Verification</h1>
+    <div>
+        <video id="video" width="320" height="240" autoplay></video><br>
+        <button id="capture-btn">Capture Photo & Start Verification</button>
+        <div id="status"></div>
+    </div>
+    <div id="result"></div>
+    <div id="reading-status" style="display:none;">
+        <div id="reading-text"></div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+    </div>
+    <h2>Terms & Conditions</h2>
+    <p style="color: #666; font-size: 14px;">Use your eyes to scroll through the terms. Look at the bottom to scroll down, top to scroll up.</p>
+    <div id="terms">
+        <div class="term">You must be at least 18 years old to use this service.</div>
+        <div class="term">Your personal data may be processed for service improvement.</div>
+        <div class="term">You agree to our privacy policy and terms of use.</div>
+        <div class="term">Do not share your login credentials with others.</div>
+        <div class="term">You are responsible for all activities under your account.</div>
+        <div class="term">Right-click any statement to get an AI explanation.</div>
+        <div class="term">You must read all terms and conditions before proceeding.</div>
+        <div class="term">If you do not understand a statement, you can ask for clarification.</div>
+        <div class="term">Service may update terms and conditions at any time.</div>
+        <div class="term">By using this service you accept all terms listed above.</div>
+        <div class="term">We reserve the right to modify these terms at any time.</div>
+        <div class="term">Continued use of the service constitutes acceptance of modified terms.</div>
+    </div>
+    <div id="explanation"></div>
+    
+    <!-- Checkbox appears after reading 90%+ -->
+    <div id="checkbox-container" style="display:none; margin: 20px 0; padding: 15px; background: #d4edda; border: 2px solid #28a745; border-radius: 8px;">
+        <label style="font-size: 16px; cursor: pointer;">
+            <input type="checkbox" id="agree-checkbox" style="width: 20px; height: 20px; vertical-align: middle; cursor: pointer;">
+            <strong> I have read and agree to the Terms & Conditions</strong>
+        </label>
+        <div id="checkbox-status" style="margin-top: 10px; color: #155724;"></div>
+    </div>
+</div>
+<!-- WebGazer.js for eye tracking -->
+<script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+<script src="/static/script.js"></script>
+</body>
+</html>

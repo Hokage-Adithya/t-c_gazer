@@ -1,0 +1,23 @@
+<!-- Test this as a standalone HTML file -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Webcam Test</title>
+</head>
+<body>
+    <video id="video" width="320" height="240" autoplay></video>
+    <div id="status"></div>
+    <script>
+        const video = document.getElementById("video");
+        const statusDiv = document.getElementById("status");
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+                statusDiv.innerText = "Webcam started!";
+            })
+            .catch(err => {
+                statusDiv.innerText = "Webcam access denied or not available.";
+            });
+    </script>
+</body>
+</html>

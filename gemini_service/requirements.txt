@@ -1,0 +1,5 @@
+Flask==3.0.0
+Werkzeug==3.0.1
+python-dotenv==1.0.0
+# Replace with google-generativeai==x.y.z when integrating the real Gemini API
+# google-generativeai==...
